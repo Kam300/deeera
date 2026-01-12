@@ -5,6 +5,7 @@ from environs import Env
 class Bots:
     bot_token: str
     admin_id: int
+    channel_id: str
 
 @dataclass()
 class Settings:
@@ -17,6 +18,7 @@ def get_settings(path: str):
     return Settings(
         bots=Bots(
             bot_token=env.str('TOKEN'),
-            admin_id=env.int('ADMIN_ID')
+            admin_id=env.int('ADMIN_ID'),
+            channel_id=env.str('CHANNEL_ID')
         )
     )
